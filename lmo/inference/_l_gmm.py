@@ -126,10 +126,10 @@ class GMMResult(NamedTuple):
             msg = "The Sargan Hansen J-test requires `n_extra > 0`"
             raise ValueError(msg)
 
-        from scipy.special import chdtr
+        from scipy.special import chdtrc
 
         stat = self.statistic
-        pvalue = chdtr(df, stat)
+        pvalue = chdtrc(df, stat)
         return HypothesisTestResult(stat, pvalue)
 
     @property
